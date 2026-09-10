@@ -1,7 +1,7 @@
 # Programa para calcular el sueldo semanal de N trabajadores
 # y el total pagado por la empresa
 
-print("=== CÁLCULO DE NÓMINA SEMANAL ===")
+print(" CÁLCULO DE NÓMINA SEMANAL ")
 
 # Pedir datos generales
 n_trabajadores = int(input("Ingrese el número de trabajadores: "))
