@@ -1,0 +1,72 @@
+digraph POE {
+    // Configuración global
+    graph [fontname="Arial", bgcolor="#F8F9FA", rankdir=TB, nodesep=0.8, ranksep=1];
+    node [fontname="Arial", shape=box, style="rounded,filled", color="#2E3440", penwidth=2, fontcolor="#2E3440"];
+    edge [fontname="Arial", color="#2E3440", penwidth=2, arrowhead=vee];
+
+    // Nodo Principal
+    Title [label="PROGRAMACIÓN ORIENTADA A EVENTOS (POE)", fillcolor="#FFFFFF", fontsize=18, shape=diamond, margin=0.5];
+
+    // Paradigma
+    Paradigm [label="Paradigma Asíncrono\n(Inversión de Control)", fillcolor="#88C0D0", fontsize=14];
+    
+    // Componentes
+    subgraph cluster_0 {
+        label="Componentes";
+        fontsize=12;
+        style=dashed;
+        color="#81A1C1";
+        
+        Emisores [label="Emisores\n(Event Sources)", fillcolor="#81A1C1", fontcolor="white"];
+        Handlers [label="Receptores\n(Event Handlers)", fillcolor="#81A1C1", fontcolor="white"];
+        EventLoop [label="Bucle de Eventos\n(Event Loop)", fillcolor="#81A1C1", fontcolor="white"];
+    }
+
+    // Aplicaciones
+    subgraph cluster_1 {
+        label="Aplicaciones";
+        fontsize=12;
+        style=dashed;
+        color="#A3BE8C";
+
+        GUI [label="Interfaces Gráficas\n(GUI)", fillcolor="#A3BE8C"];
+        Redes [label="Redes Asíncronas\n(HTTP/Sockets)", fillcolor="#A3BE8C"];
+        IoT [label="Tiempo Real / IoT\n(Sensores)", fillcolor="#A3BE8C"];
+    }
+
+    // Lenguajes
+    subgraph cluster_2 {
+        label="Lenguajes / Herramientas";
+        fontsize=12;
+        style=dashed;
+        color="#B48EAD";
+
+        NodeJS [label="JavaScript / Node.js", fillcolor="#B48EAD", fontcolor="white"];
+        Python [label="Python (Asyncio/Tkinter)", fillcolor="#B48EAD", fontcolor="white"];
+        Mobile [label="Kotlin / Swift", fillcolor="#B48EAD", fontcolor="white"];
+        AppInv [label="MIT App Inventor", fillcolor="#B48EAD", fontcolor="white"];
+    }
+
+    // Ventajas y Desventajas
+    Pros [label="VENTAJAS ✅\nInteractividad\nEficiencia (No Blocking)", fillcolor="#D8DEE9"];
+    Cons [label="DESVENTAJAS ❌\nComplejidad (Callback Hell)\nDependencia del Entorno", fillcolor="#BF616A", fontcolor="white"];
+
+    // Conexiones
+    Title -> Paradigm;
+    
+    Paradigm -> Emisores [label=" Gestiona "];
+    Paradigm -> Handlers;
+    Paradigm -> EventLoop;
+    
+    Paradigm -> GUI;
+    Paradigm -> Redes;
+    Paradigm -> IoT;
+
+    Paradigm -> NodeJS;
+    Paradigm -> Python;
+    Paradigm -> Mobile;
+    Paradigm -> AppInv;
+
+    Emisores -> Pros [style=dashed, color="#A3BE8C"];
+    EventLoop -> Cons [style=dashed, color="#BF616A"];
+}

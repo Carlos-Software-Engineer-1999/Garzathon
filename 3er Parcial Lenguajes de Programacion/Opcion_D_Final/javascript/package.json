@@ -1,0 +1,14 @@
+{
+  "name": "proyecto-policode-js",
+  "version": "1.0.0",
+  "description": "Sistema Políglota de Control de Inventarios en Node.js",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test tests/inventario.test.js"
+  },
+  "keywords": [],
+  "author": "Carlos Navarrete",
+  "license": "ISC"
+}

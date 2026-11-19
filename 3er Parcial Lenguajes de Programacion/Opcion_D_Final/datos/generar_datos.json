@@ -1,0 +1,43 @@
+import json
+import random
+import os
+
+categorias = ["Electrónica", "Oficina", "Ferretería", "Insumos"]
+
+def generar_producto(i):
+    return {
+        "codigo": f"PROD-{i:03d}",
+        "nombre": f"Producto de Prueba {i}",
+        "categoria": random.choice(categorias),
+        "precio_unitario": round(random.uniform(10.0, 5000.0), 2),
+        "existencia": random.randint(0, 150),
+        "stock_minimo": random.randint(5, 25)
+    }
+
+def generar_movimiento(i, codigos):
+    tipo = random.choice(["ENTRADA", "SALIDA"])
+    return {
+        "codigo": random.choice(codigos),
+        "tipo": tipo,
+        "cantidad": random.randint(1, 20),
+        "motivo": f"Lote de prueba {i}"
+    }
+
+def generar_archivo(nombre, n_prods, n_movs):
+    prods = [generar_producto(i) for i in range(1, n_prods + 1)]
+    codigos = [p["codigo"] for p in prods]
+    movs = [generar_movimiento(i, codigos) for i in range(1, n_movs + 1)]
+    
+    data = {
+        "productos": prods,
+        "movimientos_lote": movs
+    }
+    
+    path = os.path.join(os.path.dirname(__file__), nombre)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=4, ensure_ascii=False)
+    print(f"Archivo generado con éxito: {nombre} ({n_prods} productos, {n_movs} movimientos)")
+
+if __name__ == "__main__":
+    generar_archivo("inventario_mediano.json", 25, 40)
+    generar_archivo("inventario_grande.json", 100, 200)
